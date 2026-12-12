@@ -1,0 +1,35 @@
+/* Stil för hela appen. Laddas i app.py och gäller alla sidor. */
+
+/* Färger för listen högst upp */
+:root {
+    --topbar-background: #0b0f55;
+    --topbar-text-color: #ffffff;
+}
+
+/* Listen högst upp.
+   data-testid är Streamlits interna namn och kan ändras i en ny version. */
+[data-testid="stHeader"] {
+    background: var(--topbar-background);
+}
+
+/* Text, länkar och knappar i listen */
+[data-testid="stHeader"] a,
+[data-testid="stHeader"] p,
+[data-testid="stHeader"] span,
+[data-testid="stHeader"] button {
+    color: var(--topbar-text-color);
+}
+
+/* Lägger listens innehåll i samma bredd som mittkolumnen på sidorna */
+[data-testid="stHeader"] {
+    padding-left: 15.5%;
+    padding-right: 12.5%;
+    min-height: 4.5rem;
+}
+
+/* Gör loggan större än Streamlits standard */
+[data-testid="stHeader"] img {
+    height: 55px;
+    max-height: none;
+    width: auto;
+}

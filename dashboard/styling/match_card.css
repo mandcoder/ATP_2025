@@ -1,0 +1,47 @@
+/*All styling för kortet. Klassnamnen har prefixet match-card
+# så att de inte krockar med Streamlits egen CSS.*/
+
+/* Ramen runt hela kortet */
+.match-card {
+    background-color: #1e5a3a;
+    border-radius: 8px;
+    overflow: hidden;              /* rubrikens bakgrund följer de rundade hörnen */
+    color: #ffffff;
+    font-family: sans-serif;
+}
+
+/* Remsan överst: runda till vänster, turnering till höger */
+.match-card-header {
+    display: flex;
+    justify-content: space-between;
+    background-color: #2f7a4f;
+    padding: 8px 16px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* Spelarraden: vinnare | resultat | förlorare */
+.match-card-players {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;   /* lika breda sidor, resultatet i mitten */
+    align-items: center;
+    gap: 24px;
+    padding: 16px;
+    font-size: 1.3rem;
+}
+.match-card-players .winner { text-align: right; }
+.match-card-players .loser  { text-align: left; }
+
+/* Statistiktabellen */
+.match-card table {
+    width: 100%;
+    border-collapse: collapse;     /* inga dubbla kantlinjer mellan celler */
+}
+.match-card td {
+    padding: 6px 16px;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+.match-card td.winner { text-align: right;  width: 30%; }
+.match-card td.label  { text-align: center; }
+.match-card td.loser  { text-align: left;   width: 30%; }

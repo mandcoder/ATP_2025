@@ -1,0 +1,98 @@
+/* styling för sidan match_stats */
+
+/* Stil för sidan match_stats. Laddas bara på den sidan. */
+
+/* Färger för sidan och kortet. Ändra här, reglerna nedan läser variablerna. */
+:root {
+    --page-background: #ffffff;
+    --card-border-color: #1f1f1f;
+    --heading-text-color: #1f1f1f;
+    --card-row-alt-background: #f7f8f8;
+}
+
+/* Hela sidans bakgrund.
+   .stApp är Streamlits interna klass och kan ändras i en ny version. */
+.stApp {
+    background: var(--page-background);
+}
+
+/* Huvud och kort tillsammans: gemensam bredd, centrerat.
+   Gör att namnraden och statistikraderna blir exakt lika breda. */
+.ms-summary {
+    max-width: 40rem;
+    margin: 0 auto;
+    color: var(--heading-text-color);
+}
+
+/* Hela kortet: vit kant runt om */
+.ms-card {
+    border: 1px solid var(--card-border-color);
+    border-radius: 16px;
+    overflow: hidden;
+    
+}
+/* En statistikrad: vinnarens värde | etikett | förlorarens värde */
+.ms-row {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    align-items: center;
+}
+
+
+.ms-row:nth-child(even) {
+    background: var(--card-row-alt-background);
+}
+
+/* Värdena, centrerade i sina kolumner */
+.ms-value {
+    padding: 0.5rem 0;
+    font-size: 1.15rem;
+    text-align: center;
+}
+
+/* Vinnarens kolumn i fetstil */
+.ms-value-winner {
+    font-weight: 400;
+}
+
+/* Etiketten i mitten */
+.ms-label {
+    text-align: center;
+}
+
+/* Huvudet: Results, turnering, stad och år, resultat */
+.ms-heading {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+.ms-title {
+    font-size: 3.5rem;
+    font-weight: 500;
+    font-style: italic;
+}
+.ms-tournament {
+    font-size: 1.4rem;
+}
+.ms-place {
+    font-size: 1.2rem;
+    margin-bottom: 0.75rem;
+}
+
+/* Resultatet som text, samma färg som resten av huvudet */
+.ms-result {
+    font-size: 1.8rem;
+}
+
+/* Namnraden: samma kolumner som statistikraderna,
+   så att namnen hamnar rakt ovanför sina värden */
+.ms-names {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    align-items: end;
+    margin-bottom: 0.5rem;
+    font-size: 1.3rem;
+    text-align: center;
+}
+.ms-name-winner {
+    font-weight: 700;
+}

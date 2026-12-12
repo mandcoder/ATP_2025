@@ -14,6 +14,8 @@
     --lb-title-background: #f3f5f5;
     --lb-row-alt-background: #f7f8f8;
     --lb-text-color: #1a2340;
+    --section-title-size: 1.2rem;
+    --kpi-border-color: #1c3b6c;
 }
 
 /* KPI-korten: etikett och värde centrerade.
@@ -76,4 +78,36 @@
     vertical-align: middle;
     border-radius: 2px;
     box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+/* Flyttar ner filtren från texten ovanför */
+.st-key-match_picker {
+    margin-top: 2.5rem;
+}
+
+/* Gemensam stil för rubrikerna Summary och Select tournament */
+.st-key-summary_title p,
+.st-key-match_picker_title p {
+    font-size: var(--section-title-size);
+    font-weight: 600;
+}
+
+
+/* Sidans rubrik ovanför KPI-korten */
+.st-key-page_title p {
+    font-size: 3.0rem;
+    font-weight: 700;
+}
+
+
+/* Drar texten närmare rubriken Summary */
+.st-key-summary_title {
+    margin-bottom: -1.5rem;
+}
+
+/* Ramen runt KPI-korten */
+.st-key-kpi_cards {
+    border: 1px solid var(--kpi-border-color);
+    border-radius: 12px;
+    padding: 1rem;
 }
