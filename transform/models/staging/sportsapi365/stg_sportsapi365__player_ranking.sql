@@ -14,10 +14,3 @@ with player_ranking as (
         RANKING_POINTS                              as ranking_points,
 
     from player_ranking
-    
-
-
-
-        
-
-
