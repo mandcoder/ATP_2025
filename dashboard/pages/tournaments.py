@@ -14,7 +14,7 @@ _, middle, _ = st.columns([1, 3, 1])
 with middle:
 
     st.title("Tournaments")
-    st.markdown("Select tournament and match, to view player statistics")
+    st.markdown("Select tournament and match, to view match statistics")
 
     # Filtren visas här och returnerar raden för vald match
     selected_match = match_filters(matches)

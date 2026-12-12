@@ -9,7 +9,7 @@ from utils.snowflake_connection import load_matches
 st.html(STYLING_PATH / "match_stats.css")
 
 if st.button("Back"):
-    st.switch_page("pages/tournaments.py")
+    st.switch_page("pages/home.py")
 
 # ingen match vald: visa felmeddelande och stoppa här
 match_id_text = st.query_params.get("match_id") or st.session_state.get("match_id")

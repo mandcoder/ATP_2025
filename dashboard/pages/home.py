@@ -1,10 +1,13 @@
 import streamlit as st
+import pandas as pd
 
 from utils.snowflake_connection import load_matches
 from utils.snowflake_connection import load_yearly_player_stat
 from utils.constants import STYLING_PATH, CONTENT_PATH
 from utils.leaderboard_card import build_leaderboard_html
 from utils.snowflake_connection import load_player_ranking_2025
+from utils.filters import match_filters
+
 
 st.set_page_config(layout="wide")  # denna måste ligga först
 
@@ -15,6 +18,8 @@ st.html(STYLING_PATH / "home_page.css")
 # Inledande text på startsidan
 # Inledningstexten, ett stycke per post
 SEASON_SUMMARY = (CONTENT_PATH / "season_summary.md").read_text(encoding="utf-8")
+
+matches: pd.DataFrame = load_matches()
 
 st.markdown(
     """
@@ -55,7 +60,12 @@ total_tournaments = df["tournament_name"].nunique()
 
 with middle:
 
-    with st.container(border=True):
+    # Sidans rubrik ovanför KPI-Korten
+    with st.container(key="page_title"):
+        st.markdown("ATP 2025")
+
+    # KPI-korten i en container med egen ram från CSS
+    with st.container(key="kpi_cards"):
 
         kpi1, kpi2, kpi3, kpi4, kpi5 = st.columns(5)
 
@@ -79,9 +89,31 @@ with middle:
 
     with text_column:
 
+        with st.container(key="summary_title"):
+            st.markdown("Summary")
+
         # Container med key för att kunna styla texten i CSS
         with st.container(key="season_summary"):
             st.markdown(SEASON_SUMMARY)
+
+        # Filter och knapp för att välja match, utanför textens stil
+        with st.container(key="match_picker"):
+
+            with st.container(key="match_picker_title"):
+                st.markdown(
+                    "Select tournament and match, to view match statistics",
+                )
+
+            # Filtren visas här och returnerar raden för vald match
+            selected_match = match_filters(matches)
+
+            if st.button("View match stats"):
+                match_id = str(selected_match["match_id"])
+                st.session_state["match_id"] = match_id
+                st.switch_page(
+                    "pages/match_stats.py",
+                    query_params={"match_id": match_id},
+                )
 
     with table_column, st.container(key="leaderboards"):
 
