@@ -10,7 +10,7 @@ select
 
 from matches
 
-union
+union --> tarbort identiska rader
 
 select
     player2_id          as player_id,
