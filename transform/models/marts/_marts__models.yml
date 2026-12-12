@@ -128,3 +128,63 @@ models:
         data_tests:
           - not_null
           - unique
+
+  - name: mart_matches
+    columns:
+      - name: match_id
+        data_tests:
+          - not_null
+          - unique
+      
+      - name: match_winner_name
+        data_tests:
+          - not_null
+
+      - name: match_winner_country
+        data_tests:
+          - not_null
+
+      - name: match_loser_name
+        data_tests:
+          - not_null
+
+      - name: match_loser_country
+        data_tests:
+          - not_null
+      
+      - name: tournament_name
+        data_tests:
+          - not_null
+
+      - name: full_date
+        data_tests:
+          - not_null
+      
+  - name: mart_stats
+    data_tests:
+      - dbt_utils.unique_combination_of_columns: # kolumnerna som skall vara unika
+          arguments:
+            combination_of_columns:
+              - match_id
+              - player_id
+    columns:
+      - name: player_name   ## detta testar om joinen har gått igenom, jag vet att dessa tabeller inte skall vara null
+        data_tests: 
+          - not_null
+      
+      - name: result_type
+        data_tests: 
+          - not_null
+
+      - name: tournament_name
+        data_tests: 
+          - not_null
+
+      - name: full_date
+        data_tests:
+          - not_null
+      
+      - name: opponent_name # testar att joinen mot moståndaren gick igenom
+        data_tests:
+          - not_null
+    
