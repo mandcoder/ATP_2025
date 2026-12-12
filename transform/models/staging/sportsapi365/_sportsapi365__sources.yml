@@ -1,0 +1,18 @@
+ 
+sources:
+  - name: sportsapi365
+    database: atp_2025
+    schema: sportsapi365
+    description: Raw data loaded by dlt from sportsapi365.com
+    tables:
+      - name: match_statistics
+        description: match statistic from matches
+        
+      - name: matches
+        description: matches from different tournaments, one match per row.
+        
+      - name: player_ranking
+        description: ranking list for players 
+        
+      - name: tournament_info
+        description: information about tournaments, like surface, country
