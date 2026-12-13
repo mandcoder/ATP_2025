@@ -3,18 +3,29 @@ set -euo pipefail
 
 export IMAGE_TAG="${IMAGE_TAG:-$(date +%Y%m%d%H%M%S)}"
 
-echo "[1] Skapar Container Registrey"
-terraform -chdir=infra/registrey init -input=false
-terraform -chdir=infra/registrey apply -auto-approve -input=false
+echo "1 --- Skapar Container Registrey ---"
+echo "------------------------------------"
+terraform -chdir=infra/registry init -input=false
+terraform -chdir=infra/registry apply -auto-approve -input=false
 
-export ACR_LOGIN_SERVER="$terraform -chdir=infra/registrey output -raw acr_login_server"
-ACR_NAME="$(terraform -chdir=infra/registrey output -raw acr_name)"
+ACR_NAME="$(terraform -chdir=infra/registry output -raw acr_name)"
 
-echo "[2] Loggar in, bygger och pushar alla images via Docker Compose"
-az acr login --name "$ACR_NAME"
-docker compose build
-docker compose push
+KV_NAME="$(terraform -chdir=infra/registry output -raw kv_name)"
 
-echo "[3] Driftsätter appen med $IMAGE_TAG"
+echo "[1b] Laddar upp secrets till Key Vault"
+
+az keyvault secret set --vault-name "$KV_NAME" --name streamlit-secrets \
+  --file "$HOME/.serve-stream/secrets.toml" --output none
+
+az keyvault secret set --vault-name "$KV_NAME" --name dashboard-rsa-key \
+  --file "$HOME/.ssh/dashboard_rsa_key.p8" --output none
+
+echo "2 --- Bygger imagen i Azure Container Registry ---"
+echo "--------------------------------------------------"
+az acr build --registry "$ACR_NAME" --image "serve-stream:$IMAGE_TAG" --platform linux/amd64 .
+
+echo "3 --- Driftsätter appen med $IMAGE_TAG ----"
+echo "-------------------------------------------"
 terraform -chdir=infra/apps init -input=false
 terraform -chdir=infra/apps apply -auto-approve -input=false -var="image_tag=$IMAGE_TAG"
+
