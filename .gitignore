@@ -8,7 +8,17 @@ dashboard/.streamlit/secrets.toml
 transform/target/
 transform/dbt_packages/
 logs/
+dbt_packages/
 
 # Dagster
 .dagster/
 .tmp_dagster_home_*/
+
+# Eda
+api_eda.ipynb
+
+#Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
