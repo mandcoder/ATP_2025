@@ -12,7 +12,7 @@ ACR_NAME="$(terraform -chdir=infra/registry output -raw acr_name)"
 
 KV_NAME="$(terraform -chdir=infra/registry output -raw kv_name)"
 
-echo "[1b] Laddar upp secrets till Key Vault"
+echo "1.b --- Laddar upp secrets till Key Vault ---"
 
 az keyvault secret set --vault-name "$KV_NAME" --name streamlit-secrets \
   --file "$HOME/.serve-stream/secrets.toml" --output none
