@@ -10,7 +10,7 @@ def match_filters(matches: pd.DataFrame) -> pd.Series:
     # Walkovers har ingen statistik och skall inte gå att välja
     played_df = matches[matches["result_type"] != "walkover"]
 
-    level_col, tournament_col, match_col, _, _ = st.columns([1, 1, 2, 1, 1])
+    level_col, tournament_col, match_col = st.columns([1, 1, 2])
 
     ## step 1: select tournament level
     with level_col:
