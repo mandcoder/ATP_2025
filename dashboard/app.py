@@ -1,60 +1,25 @@
 import streamlit as st
 
-from utils.snowflake_connection import load_match_and_stats, load_player_stats
+from utils.constants import STYLING_PATH
 from utils.path_helpers import PICT_PATH
-from utils.filters import side_bar_filters
-
-st.set_page_config(layout="wide")  # denna måste ligga först
-
-side_bar_filters()
 
 
-st.markdown(
-    """
-    <style>
-    
-       [data-testid="stMetricLabel"]{
-            
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        [data-testid="stMetricValue"]{
-        
-        text-align: center;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-    }
-    </style>
-    """,
-    unsafe_allow_html=True,
+st.set_page_config(
+    page_title="ATP 2025",
+    page_icon="🎾",  # This create an icon for tab browser.
+    layout="wide",
+    initial_sidebar_state="expanded",
 )
 
-left, middle, right = st.columns([1, 6, 1])
-df = load_match_and_stats()
+# Laddar filen för hela appen
+st.html(STYLING_PATH / "app.css")
+st.logo(PICT_PATH / "serve_stream_logo.svg", size="large")
 
-total_matches = len(df)
+pages = [
+    st.Page("pages/home.py", title="ATP-Tour overview", visibility="hidden"),
+    st.Page("pages/tournaments.py", title="Tournaments", visibility="hidden"),
+    st.Page("pages/match_stats.py", title="Match stats", visibility="hidden"),
+]
 
-total_cities = df["city"].nunique()
-total_countries = df["tournament_country"].nunique()
-total_tournaments = df["tournament_name"].nunique()
-
-with middle:
-
-    st.image(PICT_PATH / "ATP_main_page.png", width="stretch")
-
-    kpi1, kpi2, kpi3, kpi4 = st.columns(4)
-
-    with kpi1:
-        st.metric(label="Matches", value=total_matches)
-
-    with kpi2:
-        st.metric(label="Tournaments", value=total_tournaments)
-
-    with kpi3:
-        st.metric(label="Cities", value=total_cities)
-
-    with kpi4:
-        st.metric(label="Countries", value=total_countries)
+pg = st.navigation(pages, position="top")
+pg.run()
