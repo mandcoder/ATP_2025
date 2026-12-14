@@ -13,10 +13,9 @@ QUERIES_DIR = Path(__file__).resolve().parents[1] / "queries"
 CACHE_SECONDS = 600
 
 
-def load_match_and_stats() -> pd.DataFrame:
+def load_matches() -> pd.DataFrame:
     """
     Return one row per match_id, from mart_matches.
-    Will be used to visualize match_card summary
     """
 
     sql = (QUERIES_DIR / "match_and_stats.sql").read_text(encoding="utf-8")
@@ -49,10 +48,36 @@ def load_player_stats() -> pd.DataFrame:
     return df
 
 
-def load_long_table_match_stats() -> pd.DataFrame:
+def load_stat_comparisons() -> pd.DataFrame:
     "return a long table match-stat"
 
     sql = (QUERIES_DIR / "long_match_and_stats.sql").read_text(encoding="utf-8")
+
+    conn = st.connection("snowflake")
+    df = conn.query(sql, ttl=CACHE_SECONDS)
+
+    df.columns = df.columns.str.lower()
+
+    return df
+
+
+def load_yearly_player_stat() -> pd.DataFrame:
+    "Return agregated yearly player stat."
+
+    sql = (QUERIES_DIR / "2025_yearly_player_stats.sql").read_text(encoding="utf-8")
+
+    conn = st.connection("snowflake")
+    df = conn.query(sql, ttl=CACHE_SECONDS)
+
+    df.columns = df.columns.str.lower()
+
+    return df
+
+
+def load_player_ranking_2025() -> pd.DataFrame:
+    """Return a DataFrame with a rankinglist for 2025"""
+
+    sql = (QUERIES_DIR / "atp_ranking_2025.sql").read_text(encoding="utf-8")
 
     conn = st.connection("snowflake")
     df = conn.query(sql, ttl=CACHE_SECONDS)
