@@ -29,17 +29,5 @@ season_ids = [
     20364,
     20371,
     20370
-
-
-
-
-
-
-
-
-
-
-
-
 ]
 base_url = "https://api.sportsapi365.com/v1/tennis/atp"
