@@ -45,7 +45,9 @@ def sportsapi365(
             yield tournament_info_payload["data"]
 
     @dlt.transformer(
-        write_disposition="merge", primary_key="match_id", data_from=matches
+        write_disposition="merge",
+        primary_key="match_id",
+        data_from=matches,
     )
     def match_statistics(match_payload: list[dict[str, Any]]):
         for match in match_payload:
